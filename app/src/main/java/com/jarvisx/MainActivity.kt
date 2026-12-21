@@ -200,6 +200,10 @@ private fun JarvisApp(speak: (String, () -> Unit) -> Unit) {
                     pendingAction = result.action
                     confirmationText = result.speech
                     statusDetail = result.speech
+                    status = AssistantState.SPEAKING
+                    speak(result.speech) {
+                        if (pendingAction != null) status = AssistantState.THINKING
+                    }
                 } else {
                     val toolResult = toolRegistry.execute(result.action)
                     val spoken = runCatching { planner.report(apiKey, result.action, toolResult) }
